@@ -35,7 +35,7 @@ ifneq "$(vm)" ""
   VM = --$(vm)
 endif
 
-.PHONY: all grub-bios grub-efi grub-iso test-bios test-efi test-x11 archive clean test tests
+.PHONY: all grub-bios grub-efi grub-iso test-bios test-efi test-x11 archive clean test tests opt-test
 
 all: gfxboot-x11 gfxboot-compile gfxboot-font
 
@@ -99,6 +99,9 @@ $(GRUB_ISO): $(GRUB_MODULE_BIOS) $(GRUB_MODULE_EFI)
 tests: gfxboot-x11 gfxboot-compile
 	@./run_tests
 
+opt-test: gfxboot-compile gfxboot-x11
+	@./opt-test
+
 archive: changelog
 	@if [ ! -d .git ] ; then echo no git repo ; false ; fi
 	mkdir -p package
@@ -111,3 +114,4 @@ clean:
 	rm -f $(GRUB_ISO) screenlog.0 *~ *.o gfxboot-{x11,font,compile} sample *.log files/*~ *.gc doc/*~
 	rm -f tests/*~ tests/*/{*.log,*~,*.gc,gc.log.ref,opt*.log.ref}
 	rm -rf x11 tmp grub package
+	rm -rf optimzation-counterexamples/{*~,main.gc}

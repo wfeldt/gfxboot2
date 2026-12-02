@@ -1654,13 +1654,27 @@ int optimize_code(code_list_t *code_list, dict_list_t *dict_list, FILE *log_file
 
 // Find and replace references to primitive words.
 //
-// The word must not be redefined explicitly in any place.
+// The word is replaced by its primitive if it has not been explicitly
+// redefined anywhere.
 //
 // This is relatively safe to do.
 //
 // It will fail when words are dynamically created with the same name as a
 // primitive word in the dictionary. The optimization code will miss that
 // the word is used in this case.
+//
+// Examples:
+//
+//   400 2 mul
+//   /mul { div } def 400 2 mul		# safe; mul will be div in the 2nd instance
+//
+//   20 10 max
+//   /m "ax" add { min } def 20 10 max	# not safe; assumes max is still max
+//
+// Stack change:
+//
+//   ( -- 10 20 200 800 ) - expected (not optimized)
+//   ( -- 20 20 200 800 ) - when optimized
 //
 int optimize_code1(code_list_t *code_list, dict_list_t *dict_list, FILE *log_file)
 {
@@ -1860,6 +1874,19 @@ int optimize_code4(dict_list_t *dict_list, FILE *log_file)
 //
 // It will fail when words are dynamically re-assigned. The optimization
 // code will miss that the word's value may have changed in this case.
+//
+// Examples:
+//
+//   /foo 10 def foo
+//   /foo 20 def foo		# safe, notices foo is redefined, so foo is not a constant
+//
+//   /bar 100 def bar
+//   /b "ar" add 200 def bar	# not safe; does not notice bar is redefined, assumes bar can be replaced by 100
+//
+// Stack change:
+//
+//   ( -- 200 100 20 10 ) - expected (not optimized)
+//   ( -- 100 100 20 10 ) - when optimized
 //
 int optimize_code5(code_list_t *code_list, dict_list_t *dict_list, FILE *log_file)
 {

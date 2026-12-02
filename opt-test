@@ -1,0 +1,12 @@
+#! /usr/bin/bash
+
+dir=optimzation-counterexamples
+
+for i in $dir/case*.gs ; do
+  base=$(basename $i)
+  echo "===  $base  ==="
+  echo "  = normal ="
+  ./gfxboot-compile -c $dir/main.gc $i && ./gfxboot-x11 --no-x11 --run $dir | sed '1,/^==/d'
+  echo "  = optimized ="
+  ./gfxboot-compile -c $dir/main.gc $i -O3 && ./gfxboot-x11 --no-x11 --run $dir | sed '1,/^==/d'
+done

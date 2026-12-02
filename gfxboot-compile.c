@@ -81,7 +81,6 @@ typedef struct {
   unsigned ofs;
   unsigned size;
   unsigned xref_to;
-  unsigned jmp_to;
   unsigned indent;
   unsigned skip:1;
   unsigned no_ofs:1;
@@ -134,7 +133,7 @@ int optimize(code_list_t *code_list, dict_list_t *dict_list, FILE *log_file);
 int check_vocabulary(dict_list_t *dict_list, FILE *log_file);
 int encode_code(code_list_t *code_list, FILE *log_file);
 int write_code(file_data_t *fd, code_list_t *code_list, FILE *log_file);
-int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, FILE *log_file);
+int parse_source(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd);
 void optimize_dict(code_list_t *code_list, dict_list_t *dict_list, FILE *log_file);
 unsigned next_code(code_list_t *code_list, unsigned pos);
 code_t *find_code_by_ofs(code_list_t *code_list, unsigned ofs);
@@ -147,7 +146,7 @@ int optimize_code5(code_list_t *code_list, dict_list_t *dict_list, FILE *log_fil
 int optimize_code6(code_list_t *code_list, FILE *log_file);
 int log_code(code_list_t *code_list, FILE *log_file, int style);
 unsigned decode_instr(uint8_t *data, type_t *type, int64_t *arg1, uint8_t **arg2);
-int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd);
+int parse_binary(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd);
 void inc_indentation(unsigned *indent);
 void dec_indentation(unsigned *indent, code_t *code);
 
@@ -249,10 +248,10 @@ int main(int argc, char **argv)
     err = read_file(*argv++, &fd_src);
     if(err) break;
     if(file_type(&fd_src) == 1) {
-      err = decompile(&code_list, &dict_list, &fd_src);
+      err = parse_binary(&code_list, &dict_list, &fd_src);
     }
     else {
-      err = parse_file(&code_list, &dict_list, &fd_src, log_file);
+      err = parse_source(&code_list, &dict_list, &fd_src);
     }
   }
 
@@ -260,6 +259,7 @@ int main(int argc, char **argv)
     err = compile(&fd_out, &code_list, &dict_list, log_file);
     if(!err) err = write_file(opt.output_file, &fd_out);
   }
+
 
   if(!err) err = log_code(&code_list, log_file, opt.output_file ? 1 : 0);
 
@@ -1034,8 +1034,6 @@ int translate(code_list_t *code_list, unsigned pass)
               c->type == t_prim &&
               c->value.u == prim_idx_code_end
             ) {
-              // FIXME: what?
-              // c->type = t_skip;
               c->size = 0;
             }
           }
@@ -1091,20 +1089,11 @@ int translate(code_list_t *code_list, unsigned pass)
         lenx = c->value.u;
         // we want to encode the length of the code blob, starting *after*
         // the current instruction
-#if 1
-// FIXME
-        fprintf(stderr,
-          "lenx = %d, code_list->size = %d, u = %u, code_list->entries[lenx].ofs = 0x%x, c[1].ofs = 0x%x\n",
-          lenx, code_list->size, u, code_list->entries[lenx].ofs, c[1].ofs
-        );
-#endif
         if(lenx >= code_list->size || u >= code_list->size - 1 || code_list->entries[lenx].ofs < c[1].ofs) {
           fprintf(stderr, "Internal error %d\n", __LINE__);
           log_code(code_list, stderr, 1);
           exit(11);
         }
-        fprintf(stderr, "No error %d\n", __LINE__);
-        log_code(code_list, stderr, 1);
         lenx = code_list->entries[lenx].ofs - c[1].ofs;
         if(lenx < 12) {
           c->size = 1;
@@ -1303,7 +1292,7 @@ int write_code(file_data_t *fd, code_list_t *code_list, FILE *log_file)
 //
 // Note: this function modifies *fd - it appends one 0 byte.
 //
-int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, FILE *log_file)
+int parse_source(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
 {
   char *word;
   file_data_t cfg[MAX_INCLUDE];
@@ -1313,7 +1302,6 @@ int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, 
   dict_t *d;
   code_t *c, *c1;
   char *s;
-  FILE *lf = log_file;
   int incl_level = 0;
   int line = 1;
 
@@ -1331,14 +1319,13 @@ int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, 
     return 1;
   }
 
-  // FIXME: >= 1
   if(opt.verbose >= 2) {
     c = new_code(code_list);
     c->line = line;
     c->incl_level = incl_level;
     c->type = t_skip;
     c->skip = 1;
-    asprintf(&c->name, "file %s", cfg[incl_level].name);
+    asprintf(&c->name, "# file %s", cfg[incl_level].name);
   }
 
   while(*cfg[incl_level].ptr || incl_level) {
@@ -1362,22 +1349,19 @@ int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, 
             cfg[incl_level].line = line;
             cfg[++incl_level] = incl;
             line = 1;
-            // FIXME: >= 1
             if(opt.verbose >= 2) {
               c = new_code(code_list);
               c->line = line;
               c->incl_level = incl_level;
               c->type = t_skip;
               c->skip = 1;
-              asprintf(&c->name, "include %s", cfg[incl_level].name);
+              asprintf(&c->name, "# include %s", cfg[incl_level].name);
             }
           }
         }
       }
       continue;
     }
-
-    if(opt.verbose >= 4 && lf) fprintf(lf, ">%s< [%d] (line %d)\n", word, word_len, line);
 
     c = new_code(code_list);
     c->line = line;
@@ -2034,7 +2018,7 @@ int log_code(code_list_t *code_list, FILE *log_file, int style)
     fprintf(log_file, "# code: %d entries (%d - %d)\n", (int) code_list->size - j, code_list->size, j);
 
     fprintf(log_file, "# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
-    fprintf(log_file, "# line i %soffset   type   hex                      word\n", opt.verbose ? "index   ind jmp  " : "");
+    fprintf(log_file, "# line i %soffset   type   hex                      word\n", opt.verbose ? "index  " : "");
 
     fprintf(log_file, "# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
   }
@@ -2064,7 +2048,6 @@ int log_code(code_list_t *code_list, FILE *log_file, int style)
         else {
           fprintf(log_file, "%5d  ", i);
         }
-        fprintf(log_file, "[%2u:%4u] ", code_list->entries[i].indent, code_list->entries[i].jmp_to);
       }
       if(code_list->entries[i].size && !code_list->entries[i].no_ofs) {
         fprintf(log_file, "0x%05x  ", code_list->entries[i].ofs);
@@ -2217,7 +2200,7 @@ unsigned decode_instr(uint8_t *data, type_t *type, int64_t *arg1, uint8_t **arg2
 
 // Convert binary representation to internal code list.
 //
-int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
+int parse_binary(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
 {
   unsigned i, inst_size;
   code_t *c;
@@ -2257,12 +2240,11 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
         return err;
       }
 
-      // FIXME: >= 1
       if(opt.verbose >= 2) {
         c = new_code(code_list);
         c->type = t_skip;
         c->skip = 1;
-        asprintf(&c->name, "file %s", fd->name);
+        asprintf(&c->name, "# file %s", fd->name);
       }
 
       continue;
@@ -2281,6 +2263,14 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
           c->name = strdup("}");
           c->indent = indent_code + indent_array + indent_hash;
         }
+        unsigned start_idx = code_block[indent_code].start_idx;
+        code_t *c_start = code_list->entries + start_idx;
+        if(c_start->type != t_code) {
+          fprintf(stderr, "Internal error %d\n", __LINE__);
+          exit(12);
+        }
+        // adjust value of t_code: code list index of first instruction after code block (== current list size)
+        c_start->value.u = code_list->size;
       }
     }
 

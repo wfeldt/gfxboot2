@@ -21,6 +21,9 @@
 // If you change this, also adjust the error message in read_file().
 #define MAX_FILE_SIZE		(1 << 30)
 
+// Put (some arbitrary) limit to code block nesting to keep things sane.
+#define MAX_INDENT		256
+
 // when resizing in add_data(), do it in at least DATA_INCREMENT steps
 #define DATA_INCREMENT		(1 << 16)
 
@@ -145,6 +148,8 @@ int optimize_code6(code_list_t *code_list, FILE *log_file);
 int log_code(code_list_t *code_list, FILE *log_file, int style);
 unsigned decode_instr(uint8_t *data, type_t *type, int64_t *arg1, uint8_t **arg2);
 int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd);
+void inc_indentation(unsigned *indent);
+void dec_indentation(unsigned *indent, code_t *code);
 
 struct {
   unsigned verbose;
@@ -223,7 +228,7 @@ int main(int argc, char **argv)
   FILE *log_file = NULL;
 
   if(opt.log_file_name && *opt.log_file_name) {
-    // dup stdout so it can later be closed
+    // dup stdout so it can be closed later
     log_file = strcmp(opt.log_file_name, "-") ? fopen(opt.log_file_name, "w") : fdopen(dup(fileno(stdout)), "a");
   }
 
@@ -1029,6 +1034,8 @@ int translate(code_list_t *code_list, unsigned pass)
               c->type == t_prim &&
               c->value.u == prim_idx_code_end
             ) {
+              // FIXME: what?
+              // c->type = t_skip;
               c->size = 0;
             }
           }
@@ -1310,6 +1317,11 @@ int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, 
   int incl_level = 0;
   int line = 1;
 
+  // track indentation separately
+  unsigned indent_code = 0;
+  unsigned indent_array = 0;
+  unsigned indent_hash = 0;
+
   add_data(fd, "", 1);
   cfg[incl_level] = *fd;
 
@@ -1504,6 +1516,18 @@ int parse_file(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd, 
         c->value.p = strdup(word);
         c->value.p_len = strlen(word);
       }
+    }
+
+    c->indent = indent_code + indent_array + indent_hash;
+
+    // update indentation
+    if(c->type == t_code) inc_indentation(&indent_code);
+    if(c->type == t_word || c->type == t_prim) {
+      if(!strcmp(c->name, prim_names[prim_idx_code_end])) dec_indentation(&indent_code, c);
+      if(!strcmp(c->name, prim_names[prim_idx_array_start])) inc_indentation(&indent_array);
+      if(!strcmp(c->name, prim_names[prim_idx_array_end])) dec_indentation(&indent_array, c);
+      if(!strcmp(c->name, prim_names[prim_idx_hash_start])) inc_indentation(&indent_hash);
+      if(!strcmp(c->name, prim_names[prim_idx_hash_end])) dec_indentation(&indent_hash, c);
     }
   }
 
@@ -1993,7 +2017,6 @@ int log_code(code_list_t *code_list, FILE *log_file, int style)
   int err = 0;
 
   int i, j, line = 0, incl_level = 0;
-  int ind = 0;
   char *s;
 
   unsigned hex_len;
@@ -2011,7 +2034,7 @@ int log_code(code_list_t *code_list, FILE *log_file, int style)
     fprintf(log_file, "# code: %d entries (%d - %d)\n", (int) code_list->size - j, code_list->size, j);
 
     fprintf(log_file, "# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
-    fprintf(log_file, "# line i %soffset   type   hex                      word\n", opt.verbose ? "index  " : "");
+    fprintf(log_file, "# line i %soffset   type   hex                      word\n", opt.verbose ? "index   ind jmp  " : "");
 
     fprintf(log_file, "# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
   }
@@ -2068,32 +2091,7 @@ int log_code(code_list_t *code_list, FILE *log_file, int style)
     type_t type = code_list->entries[i].type;
     if(code_list->entries[i].xref_to) type = code_list->entries[code_list->entries[i].xref_to].type;
 
-    if(
-      (
-        (type == t_word || type == t_prim) &&
-        (
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_array_end]) ||
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_hash_end]) ||
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_code_end])
-        )
-      ) &&
-      ind > 0
-    ) ind -= 2;
     fprintf(log_file, "%*s", 3 * (8 - hex_len) + 2 * code_list->entries[i].indent + (full_log ? 2 : 0), "");
-
-    if(
-      type == t_code ||
-      (
-        (type == t_word || type == t_prim) &&
-        (
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_array_start]) ||
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_hash_start]) ||
-          !strcmp(code_list->entries[i].name, prim_names[prim_idx_code_start])
-        )
-      )
-    ) {
-      ind += 2;
-    }
 
     if(type == t_skip || code_list->entries[i].skip) {
       fprintf(log_file, "%s", code_list->entries[i].name ?: "");
@@ -2216,9 +2214,8 @@ unsigned decode_instr(uint8_t *data, type_t *type, int64_t *arg1, uint8_t **arg2
   return inst_size;
 }
 
-#define MAX_INDENT	256
 
-// Convert binary representation to code list.
+// Convert binary representation to internal code list.
 //
 int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
 {
@@ -2228,7 +2225,11 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
   int64_t arg1;
   unsigned char *arg2;
 
-  unsigned indent = 0;
+  // track indentation separately
+  unsigned indent_code = 0;
+  unsigned indent_array = 0;
+  unsigned indent_hash = 0;
+
   struct {
     unsigned start_idx;
     unsigned end_ofs;
@@ -2267,9 +2268,9 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
       continue;
     }
 
-    if(indent) {
-      if(code_block[indent - 1].end_ofs == start_ofs + i) {
-        indent--;
+    if(indent_code) {
+      if(code_block[indent_code - 1].end_ofs == start_ofs + i) {
+        indent_code--;
         if(
           code_list->entries[code_list->size - 1].type != t_prim ||
           code_list->entries[code_list->size - 1].value.u != prim_idx_code_end
@@ -2278,7 +2279,7 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
           c->type = t_prim;
           c->value.u = prim_idx_code_end;
           c->name = strdup("}");
-          c->indent = code_list->entries[code_list->size - 2].indent;
+          c->indent = indent_code + indent_array + indent_hash;
         }
       }
     }
@@ -2313,7 +2314,7 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
       return err;
     }
 
-    c->indent = indent;
+    c->indent = indent_code + indent_array + indent_hash;
     c->ofs = start_ofs + i;
     c->size = inst_size;
     c->enc = malloc(inst_size);
@@ -2361,16 +2362,16 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
 
     switch(c->type) {
       case t_code:
-        if(indent >= MAX_INDENT) {
+        if(indent_code >= MAX_INDENT) {
           fprintf(stderr, "code indentation too large\n");
           err = 2;
 
           return err;
         }
 
-        indent++;
-        code_block[indent - 1].start_idx = c->idx;
-        code_block[indent - 1].end_ofs = c->ofs + c->size + c->value.u;
+        indent_code++;
+        code_block[indent_code - 1].start_idx = c->idx;
+        code_block[indent_code - 1].end_ofs = c->ofs + c->size + c->value.u;
 
         c->name = (char *) prim_names[prim_idx_code_start];
         break;
@@ -2399,7 +2400,9 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
           return err;
         }
         if(arg1 == prim_idx_code_end) {
+          // indent out line with closing '}'
           if(c->indent) c->indent--;
+          break;
         }
         break;
 
@@ -2423,7 +2426,33 @@ int decompile(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd)
 
         return err;
     }
+
+    // update indentation for array and hash elements
+    if(c->type == t_word || c->type == t_prim) {
+      if(!strcmp(c->name, prim_names[prim_idx_array_start])) inc_indentation(&indent_array);
+      if(!strcmp(c->name, prim_names[prim_idx_array_end])) dec_indentation(&indent_array, c);
+      if(!strcmp(c->name, prim_names[prim_idx_hash_start])) inc_indentation(&indent_hash);
+      if(!strcmp(c->name, prim_names[prim_idx_hash_end])) dec_indentation(&indent_hash, c);
+    }
   }
 
   return 0;
+}
+
+
+// Increase indentation level.
+void inc_indentation(unsigned *indent)
+{
+  (*indent)++;
+}
+
+
+// Decrease indentation level.
+void dec_indentation(unsigned *indent, code_t *code)
+{
+  if(*indent) {
+    (*indent)--;
+    // indent out line with closing bracket
+    if(code->indent) code->indent--;
+  }
 }

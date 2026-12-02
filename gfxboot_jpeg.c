@@ -408,18 +408,14 @@ static int fillbits __P((struct in *, int, unsigned int));
 static int dec_rec2
 __P((struct in *, struct dec_hufftbl *, int *, int, int));
 
-static void setinput(in)
-struct in *in;
+static void setinput(struct in *in)
 {
 	in->left = 0;
 	in->bits = 0;
 	in->marker = 0;
 }
 
-static int fillbits(in, le, bi)
-struct in *in;
-int le;
-unsigned int bi;
+static int fillbits(struct in *in, int le, unsigned int bi)
 {
 	int b, m;
 
@@ -458,11 +454,7 @@ unsigned int bi;
 )
 
 
-static int dec_rec2(in, hu, runp, c, i)
-struct in *in;
-struct dec_hufftbl *hu;
-int *runp;
-int c, i;
+static int dec_rec2(struct in *in, struct dec_hufftbl *hu, int *runp, int c, int i)
 {
 	LEBI_DCL;
 
@@ -511,12 +503,7 @@ int c, i;
     )					\
 )
 
-static void decode_mcus(in, dct, n, sc, maxp)
-struct in *in;
-int *dct;
-int n;
-struct scan *sc;
-int *maxp;
+static void decode_mcus(struct in *in, int *dct, int n, struct scan *sc, int *maxp)
 {
 	struct dec_hufftbl *hu;
 	int i, r, t;
@@ -547,10 +534,7 @@ int *maxp;
 	LEBI_PUT(in);
 }
 
-static void dec_makehuff(hu, hufflen, huffvals)
-struct dec_hufftbl *hu;
-int *hufflen;
-unsigned char *huffvals;
+static void dec_makehuff(struct dec_hufftbl *hu, int *hufflen, unsigned char *huffvals)
 {
 	int code, k, i, j, d, x, c, v;
 	for (i = 0; i < (1 << DECBITS); i++)
@@ -654,12 +638,7 @@ static unsigned char zig2[64] = {
 	6, 13, 17, 24, 32, 38, 47, 49
 };
 
-void idct(in, out, quant, off, max)
-int *in;
-int *out;
-PREC *quant;
-PREC off;
-int max;
+void idct(int *in, int *out, PREC *quant, PREC off, int max)
 {
 	PREC t0, t1, t2, t3, t4, t5, t6, t7, t;
 	PREC tmp[64], *tmpp;
@@ -744,9 +723,7 @@ static PREC aaidct[8] = {
 };
 
 
-static void idctqtab(qin, qout)
-unsigned char *qin;
-PREC *qout;
+static void idctqtab(unsigned char *qin, PREC *qout)
 {
 	int i, j;
 
@@ -756,9 +733,7 @@ PREC *qout;
 			  			IMULT(aaidct[i], aaidct[j]);
 }
 
-static void scaleidctqtab(q, sc)
-PREC *q;
-PREC sc;
+static void scaleidctqtab(PREC *q, PREC sc)
 {
 	int i;
 
@@ -791,8 +766,7 @@ PREC sc;
  *      Cg = (50 * Cb + 130 * Cr + 128) >> 8;
  */
 
-static void initcol(q)
-PREC q[][64];
+static void initcol(PREC q[][64])
 {
 	scaleidctqtab(q[1], IFIX(1.77200));
 	scaleidctqtab(q[2], IFIX(1.40200));

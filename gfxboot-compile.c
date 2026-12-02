@@ -1281,9 +1281,6 @@ int write_code(file_data_t *fd, code_list_t *code_list, FILE *log_file)
     add_data(fd, c->enc, c->size);
   }
 
-  // FIXME: remove
-  if(log_file) fputc('\n', log_file);
-
   return 0;
 }
 

@@ -284,6 +284,7 @@ typedef struct {
 typedef struct {
   unsigned type;
   unsigned ip, current_ip;
+  unsigned terminate:1;
   obj_id_t parent_id;
   obj_id_t code_id;
   obj_id_t dict_id;

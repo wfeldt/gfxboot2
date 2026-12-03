@@ -204,6 +204,9 @@ void gfx_debug_cmd(char *str)
       if(id) {
         gfxboot_log("%s -> %s\n", arg, gfx_obj_id2str(id));
         gfx_exec_id(0, id, 0);
+        // If the word refers to a code block, run code right away? (Feels more natural.)
+        // Remove next line to have user enter 'run' explictly to start the code.
+        gfx_program_run();
       }
       else {
         gfxboot_log("unknown command: %s\n", arg);

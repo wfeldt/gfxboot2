@@ -188,7 +188,21 @@ int gfx_decode_instr(decoded_instr_t *instr)
   uint8_t *data = mem->ptr;
 
   // at code end, do nothing
-  if(ip == size) return 0;
+  if(instr->ctx->terminate) return 0;
+
+  // If we reach a code block end, return gfx_prim_code_end() instruction
+  // and set 'terminate' flag in context to remember we did.
+  if(ip == size) {
+    // FIXME: keep for the moment for test case output compatibility
+    // keep main context around
+    if(!instr->ctx->parent_id) return 0;
+
+    instr->ctx->terminate = 1;
+    instr->type = t_prim;
+    instr->arg1 = prim_idx_code_end;
+
+    return 1;
+  }
 
   if(ip + 1 > size) {	// encoded instructions are at least 1 bytes
     GFX_ERROR(err_invalid_code);

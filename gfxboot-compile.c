@@ -1220,6 +1220,20 @@ int check_vocabulary(dict_list_t *dict_list, FILE *log_file)
   unsigned shown = 0;
 
   for(unsigned u = 0; u < dict_list->size; u++) {
+    char *name = dict_list->entries[u].name;
+    int name_len = strlen(name);
+
+    // do not warn about missing names starting and ending in 2 underscores (e.g. "__foo__")
+    if(
+      name_len > 4 &&
+      name[0] == '_' &&
+      name[1] == '_' &&
+      name[name_len - 2] == '_' &&
+      name[name_len - 1] == '_'
+    ) {
+      continue;
+    }
+
     if(
       dict_list->entries[u].type == t_nil && !dict_list->entries[u].value.u
     ) {
@@ -1230,7 +1244,7 @@ int check_vocabulary(dict_list_t *dict_list, FILE *log_file)
       else {
         fprintf(log_file, ",");
       }
-      fprintf(log_file, " %s", dict_list->entries[u].name);
+      fprintf(log_file, " %s", name);
     }
   }
   if(shown) {

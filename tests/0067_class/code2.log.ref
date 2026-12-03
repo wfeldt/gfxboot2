@@ -22,63 +22,64 @@
             16  0x00032  prim   83 52                        show
      7      17  0x00034  prim   13                         }
      9      18  0x00035  ref    19 66                      /f
-            19  0x00037  code   96                         {
-            20  0x00038  prim   83 69                        self
-            21  0x0003a  get    5a 63 6c 61 73 73            .class
-            22  0x00040  prim   13                         }
-    10      23  0x00041  prim   53                       )
-            24  0x00042  nil    00                       nil
-            25  0x00043  prim   83 67                    class
-            26  0x00045  prim   63                       def
-    12      27  0x00046  ref    79 57 69 64 67 65 74 32  /Widget2
-            28  0x0004e  prim   43                       (
-    13      29  0x0004f  ref    19 79                      /y
-            30  0x00051  int    01                         0
-    14      31  0x00052  ref    49 74 65 78 74             /text
-            32  0x00057  str    07                         ""
-    15      33  0x00058  ref    59 64 72 61 77 32          /draw2
-            34  0x0005e  code   c6 1f                      {
-    16      35  0x00060  int    81 0a                        10
-            36  0x00062  word   18 79                        y
-            37  0x00064  prim   83 43                        setpos
-    17      38  0x00066  xref   84 39                        text
-            39  0x00068  prim   83 52                        show
-    18      40  0x0006a  ref    19 79                        /y
-            41  0x0006c  word   18 79                        y
-            42  0x0006e  int    81 14                        20
-            43  0x00070  prim   83 20                        add
-            44  0x00072  prim   63                           def
-    19      45  0x00073  xref   84 21                        /text
-            46  0x00075  xref   84 48                        text
-            47  0x00077  str    37 20 58 58                  " XX"
-            48  0x0007b  prim   83 20                        add
-            49  0x0007d  prim   63                           def
-    20      50  0x0007e  prim   13                         }
-    22      51  0x0007f  ref    49 69 6e 69 74             /init
-            52  0x00084  code   76                         {
-            53  0x00085  xref   84 33                        /text
-            54  0x00087  str    27 5a 5a                     "ZZ"
-            55  0x0008a  prim   63                           def
-            56  0x0008b  prim   13                         }
-    23      57  0x0008c  prim   53                       )
-            58  0x0008d  word   78 57 69 64 67 65 74 31  Widget1
-            59  0x00095  prim   83 67                    class
-            60  0x00097  prim   63                       def
-    25      61  0x00098  ref    39 77 69 6e              /win
-            62  0x0009c  word   78 57 69 64 67 65 74 32  Widget2
-            63  0x000a4  prim   43                       (
-            64  0x000a5  ref    19 79                      /y
-            65  0x000a7  int    81 14                      20
-            66  0x000a9  prim   53                       )
-            67  0x000aa  prim   83 68                    new
-            68  0x000ac  prim   63                       def
-    27      69  0x000ad  word   38 77 69 6e              win
-            70  0x000b1  get    5a 64 72 61 77 32        .draw2
-    28      71  0x000b7  xref   84 0a                    win
-            72  0x000b9  xref   84 08                    .draw2
-    29      73  0x000bb  xref   84 0e                    win
-            74  0x000bd  xref   84 0c                    .draw2
-    31      75  0x000bf  xref   84 12                    win
-            76  0x000c1  get    5a 64 72 61 77 31        .draw1
-    34      77  0x000c7  xref   84 1a                    win
-            78  0x000c9  get    1a 66                    .f
+            19  0x00037  code   c6 0d                      {
+            20  0x00039  prim   83 69                        self
+            21  0x0003b  get    9a 5f 5f 63 6c 61 73 73      .__class__
+                                5f 5f
+            22  0x00045  prim   13                         }
+    10      23  0x00046  prim   53                       )
+            24  0x00047  nil    00                       nil
+            25  0x00048  prim   83 67                    class
+            26  0x0004a  prim   63                       def
+    12      27  0x0004b  ref    79 57 69 64 67 65 74 32  /Widget2
+            28  0x00053  prim   43                       (
+    13      29  0x00054  ref    19 79                      /y
+            30  0x00056  int    01                         0
+    14      31  0x00057  ref    49 74 65 78 74             /text
+            32  0x0005c  str    07                         ""
+    15      33  0x0005d  ref    59 64 72 61 77 32          /draw2
+            34  0x00063  code   c6 1f                      {
+    16      35  0x00065  int    81 0a                        10
+            36  0x00067  word   18 79                        y
+            37  0x00069  prim   83 43                        setpos
+    17      38  0x0006b  xref   84 3e                        text
+            39  0x0006d  prim   83 52                        show
+    18      40  0x0006f  ref    19 79                        /y
+            41  0x00071  word   18 79                        y
+            42  0x00073  int    81 14                        20
+            43  0x00075  prim   83 20                        add
+            44  0x00077  prim   63                           def
+    19      45  0x00078  xref   84 21                        /text
+            46  0x0007a  xref   84 4d                        text
+            47  0x0007c  str    37 20 58 58                  " XX"
+            48  0x00080  prim   83 20                        add
+            49  0x00082  prim   63                           def
+    20      50  0x00083  prim   13                         }
+    22      51  0x00084  ref    49 69 6e 69 74             /init
+            52  0x00089  code   76                         {
+            53  0x0008a  xref   84 33                        /text
+            54  0x0008c  str    27 5a 5a                     "ZZ"
+            55  0x0008f  prim   63                           def
+            56  0x00090  prim   13                         }
+    23      57  0x00091  prim   53                       )
+            58  0x00092  word   78 57 69 64 67 65 74 31  Widget1
+            59  0x0009a  prim   83 67                    class
+            60  0x0009c  prim   63                       def
+    25      61  0x0009d  ref    39 77 69 6e              /win
+            62  0x000a1  word   78 57 69 64 67 65 74 32  Widget2
+            63  0x000a9  prim   43                       (
+            64  0x000aa  ref    19 79                      /y
+            65  0x000ac  int    81 14                      20
+            66  0x000ae  prim   53                       )
+            67  0x000af  prim   83 68                    new
+            68  0x000b1  prim   63                       def
+    27      69  0x000b2  word   38 77 69 6e              win
+            70  0x000b6  get    5a 64 72 61 77 32        .draw2
+    28      71  0x000bc  xref   84 0a                    win
+            72  0x000be  xref   84 08                    .draw2
+    29      73  0x000c0  xref   84 0e                    win
+            74  0x000c2  xref   84 0c                    .draw2
+    31      75  0x000c4  xref   84 12                    win
+            76  0x000c6  get    5a 64 72 61 77 31        .draw1
+    34      77  0x000cc  xref   84 1a                    win
+            78  0x000ce  get    1a 66                    .f

@@ -7,15 +7,15 @@
    4: 0x001d673c[ 1920072] [ 1920084/ 1920084]  #5.1.2.canv <geo 0x0_800x600, region 0x0_800x600, chk 0x5276d600>
    5: 0x003ab390[ 1024072] [ 1920084/ 1024084]  #6.1.1.canv <geo 80x100_640x400, region 0x0_640x400, chk 0x8ccedc00>
    6: 0x004a53e4[      72] [ 1024084/      84]  #7.1.1.array <size 1, max 16>
-   7: 0x004a5438[     340] [      84/     352]  #221.1.17.mem.ro <size 338>
-   8: 0x004a5598[      72] [     352/      84]  #222.1.1.array <size 1, max 16>
-   9: 0x004a55ec[      56] [      84/      68]  #223.1.1.ctx.func <code #221.1.17.mem.ro, ip 0x152 (0x152), dict #8.1.2.hash>
-  10: 0x004a5630[       8] [      68/      20]  #242.1.2.mem.str.ro <size 7, "Widget2">
-  11* 0x004a5644[       8] [      20/      20]
-  12: 0x004a5658[       8] [      20/      20]  #230.1.1.mem.str.ro <size 7, "Widget1">
-  13: 0x004a566c[     156] [      20/     168]  #229.1.2.hash.class.ro <size 3, max 18>
-  14: 0x004a5714[      88] [     168/     100]
-  15: 0x004a5778[    1044] [     100/    1056]  #8.1.2.hash <size 109, max 129>
+   7: 0x004a5438[     344] [      84/     356]  #221.1.17.mem.ro <size 342>
+   8: 0x004a559c[      72] [     356/      84]  #222.1.1.array <size 1, max 16>
+   9: 0x004a55f0[      56] [      84/      68]  #223.1.1.ctx.func <code #221.1.17.mem.ro, ip 0x156 (0x156), dict #8.1.2.hash>
+  10: 0x004a5634[       8] [      68/      20]  #242.1.2.mem.str.ro <size 7, "Widget2">
+  11* 0x004a5648[       8] [      20/      20]
+  12: 0x004a565c[       8] [      20/      20]  #230.1.1.mem.str.ro <size 7, "Widget1">
+  13: 0x004a5670[     156] [      20/     168]  #229.1.2.hash.class.ro <size 3, max 18>
+  14: 0x004a5718[      84] [     168/      96]
+  15: 0x004a5778[    1044] [      96/    1056]  #8.1.2.hash <size 109, max 129>
   16: 0x004a5b98[     172] [    1056/     184]  #241.1.2.hash.class.ro <size 5, max 20, parent #229.1.2.hash.class.ro>
   17: 0x004a5c50[      72] [     184/      84]  #249.1.1.array <size 0, max 16>
   18: 0x004a5ca4[     140] [      84/     152]
@@ -444,7 +444,7 @@
     #20.1.1.mem.ref.ro <size 1, ")"> => #19.1.1.num.prim <5 (0x5)>
     #62.1.1.mem.ref.ro <size 4, "-rot"> => #61.1.1.num.prim <26 (0x1a)>
     #224.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x47, size 7, "Widget1"> => #229.1.2.hash.class.ro <size 3, max 18>
-    #232.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x8c, size 7, "Widget2"> => #241.1.2.hash.class.ro <size 5, max 20, parent #229.1.2.hash.class.ro>
+    #232.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x90, size 7, "Widget2"> => #241.1.2.hash.class.ro <size 5, max 20, parent #229.1.2.hash.class.ro>
     #14.1.1.mem.ref.ro <size 1, "["> => #13.1.1.num.prim <2 (0x2)>
     #16.1.1.mem.ref.ro <size 1, "]"> => #15.1.1.num.prim <3 (0x3)>
     #90.1.1.mem.ref.ro <size 3, "abs"> => #89.1.1.num.prim <40 (0x28)>
@@ -545,7 +545,7 @@
     #80.1.1.mem.ref.ro <size 4, "sub!"> => #79.1.1.num.prim <35 (0x23)>
     #182.1.1.mem.ref.ro <size 11, "unpackimage"> => #181.1.1.num.prim <86 (0x56)>
     #206.1.1.mem.ref.ro <size 12, "updatescreen"> => #205.1.1.num.prim <98 (0x62)>
-    #244.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x109, size 3, "win"> => #248.1.1.hash.class.sticky <size 2, max 17, parent #241.1.2.hash.class.ro>
+    #244.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x10d, size 3, "win"> => #248.1.1.hash.class.sticky <size 2, max 17, parent #241.1.2.hash.class.ro>
     #100.1.1.mem.ref.ro <size 3, "xor"> => #99.1.1.num.prim <45 (0x2d)>
     #10.1.1.mem.ref.ro <size 1, "{"> => #9.1.1.num.prim <0 (0x0)>
     #12.1.1.mem.ref.ro <size 1, "}"> => #11.1.1.num.prim <1 (0x1)>
@@ -867,7 +867,7 @@
   #219.1.1.num.prim <105 (0x69)>
   #220.1.1.mem.ref.ro <size 4, "self">
     73 65 6c 66                                      self
-  #221.1.17.mem.ro <size 338>
+  #221.1.17.mem.ro <size 342>
     75 51 12 a9 42 7a ad 60 98 67 65 74 63 61 6e 76  uQ..Bz.`.getcanv
     61 73 a8 67 65 74 63 6f 6e 73 6f 6c 65 98 73 65  as.getconsole.se
     74 63 61 6e 76 61 73 78 67 65 74 66 6f 6e 74 48  tcanvasxgetfontH
@@ -875,25 +875,25 @@
     65 74 66 6f 6e 74 79 57 69 64 67 65 74 31 18 28  etfontyWidget1.(
     59 64 72 61 77 31 c6 16 81 0a 18 79 68 73 65 74  Ydraw1.....yhset
     70 6f 73 48 74 65 78 74 48 73 68 6f 77 13 19 66  posHtextHshow..f
-    c6 0c 48 73 65 6c 66 5a 63 6c 61 73 73 13 18 29  ..HselfZclass..)
-    00 58 63 6c 61 73 73 38 64 65 66 79 57 69 64 67  .Xclass8defyWidg
-    65 74 32 18 28 19 79 01 49 74 65 78 74 07 59 64  et2.(.y.Itext.Yd
-    72 61 77 32 c6 3a 81 0a 18 79 68 73 65 74 70 6f  raw2.:...yhsetpo
-    73 48 74 65 78 74 48 73 68 6f 77 19 79 18 79 81  sHtextHshow.y.y.
-    14 38 61 64 64 38 64 65 66 49 74 65 78 74 48 74  .8add8defItextHt
-    65 78 74 37 20 58 58 38 61 64 64 38 64 65 66 13  ext7 XX8add8def.
-    49 69 6e 69 74 c6 0d 49 74 65 78 74 27 5a 5a 38  Iinit..Itext'ZZ8
-    64 65 66 13 18 29 78 57 69 64 67 65 74 31 58 63  def..)xWidget1Xc
-    6c 61 73 73 38 64 65 66 39 77 69 6e 78 57 69 64  lass8def9winxWid
-    67 65 74 32 18 28 19 79 81 14 18 29 38 6e 65 77  get2.(.y...)8new
-    38 64 65 66 38 77 69 6e 5a 64 72 61 77 32 38 77  8def8winZdraw28w
-    69 6e 5a 64 72 61 77 32 38 77 69 6e 5a 64 72 61  inZdraw28winZdra
-    77 32 38 77 69 6e 5a 64 72 61 77 31 38 77 69 6e  w28winZdraw18win
-    1a 66                                            .f
+    c6 10 48 73 65 6c 66 9a 5f 5f 63 6c 61 73 73 5f  ..Hself.__class_
+    5f 13 18 29 00 58 63 6c 61 73 73 38 64 65 66 79  _..).Xclass8defy
+    57 69 64 67 65 74 32 18 28 19 79 01 49 74 65 78  Widget2.(.y.Itex
+    74 07 59 64 72 61 77 32 c6 3a 81 0a 18 79 68 73  t.Ydraw2.:...yhs
+    65 74 70 6f 73 48 74 65 78 74 48 73 68 6f 77 19  etposHtextHshow.
+    79 18 79 81 14 38 61 64 64 38 64 65 66 49 74 65  y.y..8add8defIte
+    78 74 48 74 65 78 74 37 20 58 58 38 61 64 64 38  xtHtext7 XX8add8
+    64 65 66 13 49 69 6e 69 74 c6 0d 49 74 65 78 74  def.Iinit..Itext
+    27 5a 5a 38 64 65 66 13 18 29 78 57 69 64 67 65  'ZZ8def..)xWidge
+    74 31 58 63 6c 61 73 73 38 64 65 66 39 77 69 6e  t1Xclass8def9win
+    78 57 69 64 67 65 74 32 18 28 19 79 81 14 18 29  xWidget2.(.y...)
+    38 6e 65 77 38 64 65 66 38 77 69 6e 5a 64 72 61  8new8def8winZdra
+    77 32 38 77 69 6e 5a 64 72 61 77 32 38 77 69 6e  w28winZdraw28win
+    5a 64 72 61 77 32 38 77 69 6e 5a 64 72 61 77 31  Zdraw28winZdraw1
+    38 77 69 6e 1a 66                                8win.f
   #222.1.1.array <size 1, max 16>
     [ 0] #242.1.2.mem.str.ro <size 7, "Widget2">
-  #223.1.1.ctx.func <code #221.1.17.mem.ro, ip 0x152 (0x152), dict #8.1.2.hash>
-    type 17, ip 0x152 (0x152)
+  #223.1.1.ctx.func <code #221.1.17.mem.ro, ip 0x156 (0x156), dict #8.1.2.hash>
+    type 17, ip 0x156 (0x156)
     code #221.1.17.mem.ro
     parent #0.0.nil
     dict #8.1.2.hash
@@ -907,56 +907,56 @@
     48 73 68 6f 77 13                                Hshow.
   #227.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x6f, size 1, "f">
     66                                               f
-  #228.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0x72, size 12>
-    48 73 65 6c 66 5a 63 6c 61 73 73 13              HselfZclass.
+  #228.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0x72, size 16>
+    48 73 65 6c 66 9a 5f 5f 63 6c 61 73 73 5f 5f 13  Hself.__class__.
   #229.1.2.hash.class.ro <size 3, max 18>
-    #231.1.1.mem.str.ro <size 5, "class"> => #230.1.1.mem.str.ro <size 7, "Widget1">
+    #231.1.1.mem.str.ro <size 9, "__class__"> => #230.1.1.mem.str.ro <size 7, "Widget1">
     #225.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x51, size 5, "draw1"> => #226.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0x58, size 22>
-    #227.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x6f, size 1, "f"> => #228.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0x72, size 12>
+    #227.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x6f, size 1, "f"> => #228.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0x72, size 16>
   #230.1.1.mem.str.ro <size 7, "Widget1">
     57 69 64 67 65 74 31                             Widget1
-  #231.1.1.mem.str.ro <size 5, "class">
-    63 6c 61 73 73                                   class
-  #232.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x8c, size 7, "Widget2">
+  #231.1.1.mem.str.ro <size 9, "__class__">
+    5f 5f 63 6c 61 73 73 5f 5f                       __class__
+  #232.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x90, size 7, "Widget2">
     57 69 64 67 65 74 32                             Widget2
-  #233.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x96, size 1, "y">
+  #233.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9a, size 1, "y">
     79                                               y
   #234.1.1.num.int <0 (0x0)>
-  #235.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x99, size 4, "text">
+  #235.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9d, size 4, "text">
     74 65 78 74                                      text
-  #236.1.1.mem.str.ro <#221.1.17.mem.ro, ofs 0x9e, size 0, "">
+  #236.1.1.mem.str.ro <#221.1.17.mem.ro, ofs 0xa2, size 0, "">
    
-  #237.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9f, size 5, "draw2">
+  #237.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xa3, size 5, "draw2">
     64 72 61 77 32                                   draw2
-  #238.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xa6, size 58>
+  #238.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xaa, size 58>
     81 0a 18 79 68 73 65 74 70 6f 73 48 74 65 78 74  ...yhsetposHtext
     48 73 68 6f 77 19 79 18 79 81 14 38 61 64 64 38  Hshow.y.y..8add8
     64 65 66 49 74 65 78 74 48 74 65 78 74 37 20 58  defItextHtext7 X
     58 38 61 64 64 38 64 65 66 13                    X8add8def.
-  #239.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xe1, size 4, "init">
+  #239.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xe5, size 4, "init">
     69 6e 69 74                                      init
-  #240.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xe7, size 13>
+  #240.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xeb, size 13>
     49 74 65 78 74 27 5a 5a 38 64 65 66 13           Itext'ZZ8def.
   #241.1.2.hash.class.ro <size 5, max 20, parent #229.1.2.hash.class.ro>
-    #243.1.1.mem.str.ro <size 5, "class"> => #242.1.2.mem.str.ro <size 7, "Widget2">
-    #237.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9f, size 5, "draw2"> => #238.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xa6, size 58>
-    #239.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xe1, size 4, "init"> => #240.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xe7, size 13>
-    #235.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x99, size 4, "text"> => #236.1.1.mem.str.ro <#221.1.17.mem.ro, ofs 0x9e, size 0, "">
-    #233.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x96, size 1, "y"> => #234.1.1.num.int <0 (0x0)>
+    #243.1.1.mem.str.ro <size 9, "__class__"> => #242.1.2.mem.str.ro <size 7, "Widget2">
+    #237.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xa3, size 5, "draw2"> => #238.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xaa, size 58>
+    #239.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xe5, size 4, "init"> => #240.1.1.mem.code.ro <#221.1.17.mem.ro, ofs 0xeb, size 13>
+    #235.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9d, size 4, "text"> => #236.1.1.mem.str.ro <#221.1.17.mem.ro, ofs 0xa2, size 0, "">
+    #233.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x9a, size 1, "y"> => #234.1.1.num.int <0 (0x0)>
   #242.1.2.mem.str.ro <size 7, "Widget2">
     57 69 64 67 65 74 32                             Widget2
-  #243.1.1.mem.str.ro <size 5, "class">
-    63 6c 61 73 73                                   class
-  #244.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x109, size 3, "win">
+  #243.1.1.mem.str.ro <size 9, "__class__">
+    5f 5f 63 6c 61 73 73 5f 5f                       __class__
+  #244.1.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0x10d, size 3, "win">
     77 69 6e                                         win
   #246.3.1.num.int <80 (0x50)>
-  #247.4.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xca, size 4, "text">
+  #247.4.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xce, size 4, "text">
     74 65 78 74                                      text
   #248.1.1.hash.class.sticky <size 2, max 17, parent #241.1.2.hash.class.ro>
-    #247.4.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xca, size 4, "text"> => #254.4.1.mem.str <size 11, "ZZ XX XX XX">
-    #257.3.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xbc, size 1, "y"> => #246.3.1.num.int <80 (0x50)>
+    #247.4.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xce, size 4, "text"> => #254.4.1.mem.str <size 11, "ZZ XX XX XX">
+    #257.3.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xc0, size 1, "y"> => #246.3.1.num.int <80 (0x50)>
   #249.1.1.array <size 0, max 16>
   #254.4.1.mem.str <size 11, "ZZ XX XX XX">
     5a 5a 20 58 58 20 58 58 20 58 58                 ZZ XX XX XX
-  #257.3.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xbc, size 1, "y">
+  #257.3.1.mem.ref.ro <#221.1.17.mem.ro, ofs 0xc0, size 1, "y">
     79                                               y

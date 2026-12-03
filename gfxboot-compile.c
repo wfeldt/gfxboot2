@@ -14,7 +14,7 @@
 #define WITH_TYPE_NAMES 	1
 #include "vocabulary.h"
 
-#define ENCODE_CODE_END		0
+#define ENCODE_CODE_END		1
 
 #define MAX_INCLUDE		16
 // Don't overdo things - allow for max 1 GiB file size.

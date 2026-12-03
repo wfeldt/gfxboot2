@@ -6,7 +6,7 @@ getcanvas getconsole setcanvas getfont exch setcanvas setfont
     text show
   }
 
-  /f { self .class }
+  /f { self .__class__ }
 ) nil class def
 
 /Widget2 (

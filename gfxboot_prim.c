@@ -5244,7 +5244,7 @@ void gfx_prim_class()
     class_name.ptr->flags.ro = 1;
   }
 
-  gfx_obj_hash_set(class_hash.id, gfx_obj_asciiz_new("class"), class_name.id, 0);
+  gfx_obj_hash_set(class_hash.id, gfx_obj_asciiz_new("__class__"), class_name.id, 0);
 
   arg_update(&class_hash);
 

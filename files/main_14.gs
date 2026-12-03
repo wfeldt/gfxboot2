@@ -8,7 +8,7 @@
 } def
 
 /Object (
-  /type { class }
+  /type { __class__ }
 ) nil class def
 
 /Edit (

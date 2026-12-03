@@ -1,0 +1,26 @@
+#! /usr/bin/bash
+
+src=$1
+shift
+
+if [ ! -f "$src" ] ; then
+  echo "usage run SOURCE_FILE [COMPILE_OPTIONS]"
+  exit 1
+fi
+
+if [ ! -x gfxboot-compile -o ! -x gfxboot-x11 ] ; then
+  echo "run 'make' first"
+  exit 1
+fi
+
+dir=$(mktemp -d -p . -t "gfxboot-tmp.XXXXXX")
+
+if [ ! -d "$dir" ] ; then
+  echo "mktemp failed"
+  exit 1
+fi
+
+./gfxboot-compile $* -o "$dir/main.gc" "$src" && \
+./gfxboot-x11 --no-x11 --run "$dir" --file -
+
+rm -rf "$dir"

@@ -17,15 +17,18 @@
 
 #include <gfxboot.h>
 
-#define FAKE_WIDTH		800
-#define FAKE_HEIGHT		600
-#define GFX_MEMORY_IN_MIB	16
+#define GFXBOOT_WIDTH		800
+#define GFXBOOT_HEIGHT		600
+#define GFXBOOT_MIB		16
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 gfxboot_data_t *gfxboot_data;
 
 struct {
-  unsigned width, height;
+  unsigned width;
+  unsigned height;
+  unsigned memory_in_mib;
+  int depth;
   Display *display;
   Window window;
   GC gc;
@@ -33,13 +36,11 @@ struct {
   XIC xic;
   XImage *ximage;
   Visual *visual;
-  int depth;
   int timeout;
 } config;
 
 XImage fake_ximage = {
- .width = FAKE_WIDTH, .height = FAKE_HEIGHT,
- .bitmap_pad = 32, .bytes_per_line = FAKE_WIDTH * 4, .bits_per_pixel = 32,
+ .bitmap_pad = 32, .bits_per_pixel = 32,
  .red_mask = 0xff0000, .green_mask = 0xff00, .blue_mask = 0xff
 };
 
@@ -135,18 +136,44 @@ int main(int argc, char **argv)
     return 1;
   }
 
+  config.width = GFXBOOT_WIDTH;
+  if(char *s = getenv("GFXBOOT_WIDTH")) {
+    int i = atoi(s);
+    if(i >= 16 && i <= 16*1024) {
+      config.width = (unsigned) i;
+    }
+  }
+
+  config.height = GFXBOOT_HEIGHT;
+  if(char *s = getenv("GFXBOOT_HEIGHT")) {
+    int i = atoi(s);
+    if(i >= 16 && i <= 16*1024) {
+      config.height = (unsigned) i;
+    }
+  }
+
+  config.memory_in_mib = GFXBOOT_MIB;
+  if(char *s = getenv("GFXBOOT_MIB")) {
+    int i = atoi(s);
+    if(i >= 4 && i <= 1024) {
+      config.memory_in_mib = (unsigned) i;
+    }
+  }
+
+  fake_ximage.width = (int) config.width;
+  fake_ximage.height = (int) config.height;
+  fake_ximage.bytes_per_line = (int) config.width * 4;
+
   if(opt.x11) {
     opt.auto_run++;
     XSetErrorHandler(NewXErrorHandler);
     XSetIOErrorHandler(NewXIOErrorHandler);
 
-    if(x11_create_window(FAKE_WIDTH, FAKE_HEIGHT)) return 1;
+    if(x11_create_window(config.width, config.height)) return 1;
   }
   else {
     config.ximage = &fake_ximage;
     config.ximage->data = calloc(1, (size_t) (config.ximage->bytes_per_line * config.ximage->height));
-    config.width = (unsigned) config.ximage->width;
-    config.height = (unsigned) config.ximage->height;
     config.depth = config.ximage->bits_per_pixel;
   }
 
@@ -241,9 +268,6 @@ color_bits_t mask_to_color_bits(unsigned mask)
 int x11_create_window(unsigned width, unsigned height)
 {
   char *title = "gfxboot2";
-
-  config.width = width;
-  config.height = height;
 
   XSizeHints hints;
 
@@ -476,7 +500,7 @@ int x11_gfxboot_init()
   u &= ((uint64_t) 1 << (gfxboot_data->screen.real.bytes_per_pixel * 8)) - 1;
   gfxboot_data->screen.real.res = mask_to_color_bits(u);
 
-  gfxboot_data->vm.mem.size = GFX_MEMORY_IN_MIB * (1 << 20);
+  gfxboot_data->vm.mem.size = config.memory_in_mib * (1 << 20);
   gfxboot_data->vm.mem.ptr = calloc(1, gfxboot_data->vm.mem.size);
   if(!gfxboot_data->vm.mem.ptr) return 1;
 

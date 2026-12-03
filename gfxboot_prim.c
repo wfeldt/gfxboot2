@@ -237,11 +237,13 @@ void gfx_prim_code_end()
 
     case t_ctx_loop:
       context->ip = 0;
+      context->terminate = 0;
       break;
 
     case t_ctx_repeat:
       if(--context->index) {
         context->ip = 0;
+        context->terminate = 0;
       }
       else {
         OBJ_ID_ASSIGN(gfxboot_data->vm.program.context, parent_id);
@@ -255,6 +257,7 @@ void gfx_prim_code_end()
         (context->inc < 0 && context->index >= context->max)
       ) {
         context->ip = 0;
+        context->terminate = 0;
         gfx_obj_array_push(gfxboot_data->vm.program.pstack, gfx_obj_num_new(context->index, t_int), 0);
       }
       else {
@@ -271,6 +274,7 @@ void gfx_prim_code_end()
 
       if(items) {
         context->ip = 0;
+        context->terminate = 0;
         // note: reference counting for val1 and val2 has been done inside gfx_obj_iterate()
         gfx_obj_array_push(gfxboot_data->vm.program.pstack, val1, 0);
         if(items > 1) gfx_obj_array_push(gfxboot_data->vm.program.pstack, val2, 0);

@@ -114,4 +114,4 @@ clean:
 	rm -f $(GRUB_ISO) screenlog.0 *~ *.o gfxboot-{x11,font,compile} sample *.log files/*~ *.gc doc/*~
 	rm -f tests/*~ tests/*/{*.log,*~,*.gc,gc.log.ref,opt*.log.ref}
 	rm -rf x11 tmp grub package
-	rm -rf optimzation-counterexamples/{*~,main.gc}
+	rm -rf optimization-counterexamples/{*~,main.gc}

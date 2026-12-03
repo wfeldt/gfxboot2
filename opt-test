@@ -1,6 +1,6 @@
 #! /usr/bin/bash
 
-dir=optimzation-counterexamples
+dir=optimization-counterexamples
 
 for i in $dir/case*.gs ; do
   base=$(basename $i)

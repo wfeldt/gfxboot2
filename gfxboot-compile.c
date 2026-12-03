@@ -81,6 +81,7 @@ typedef struct {
   unsigned ofs;
   unsigned size;
   unsigned xref_to;
+  unsigned jmp_to;
   unsigned indent;
   unsigned skip:1;
   unsigned no_ofs:1;
@@ -1040,10 +1041,8 @@ int translate(code_list_t *code_list, unsigned pass)
           break;
 
         case t_code:
-          // FIXME: why not 1?
-          c->size = 2;
-          // dummy value
-          // really encoded in else branch below during later passes (pass != 0)
+          // dummy value; real value encoded in else branch below during later passes (pass != 0)
+          c->size = 1;
           break;
 
         default:
@@ -1085,8 +1084,8 @@ int translate(code_list_t *code_list, unsigned pass)
       }
 
       if(c->type == t_code) {
-        // c->value.u: index of instruction *after* closing '}'
-        lenx = c->value.u;
+        // c->jmp_to: index of instruction *after* closing '}'
+        lenx = c->jmp_to;
         // we want to encode the length of the code blob, starting *after*
         // the current instruction
         if(lenx >= code_list->size || u >= code_list->size - 1 || code_list->entries[lenx].ofs < c[1].ofs) {
@@ -1445,9 +1444,9 @@ int parse_source(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd
       c->value.u = prim_idx_code_end;
       c->name = strdup(word);
       for(c1 = c; c1 >= code_list->entries; c1--) {
-        if(c1->type == t_code && !c1->value.u) {
+        if(c1->type == t_code && !c1->jmp_to) {
           // point _after_ "}"
-          c1->value.u = (unsigned) (c - code_list->entries) + 1;
+          c1->jmp_to = (unsigned) (c - code_list->entries) + 1;
           break;
         }
       }
@@ -2294,7 +2293,7 @@ int parse_binary(code_list_t *code_list, dict_list_t *dict_list, file_data_t *fd
           exit(12);
         }
         // adjust value of t_code: code list index of first instruction after code block (== current list size)
-        c_start->value.u = code_list->size;
+        c_start->jmp_to = code_list->size;
       }
     }
 

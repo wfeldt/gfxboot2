@@ -14,6 +14,7 @@ CFLAGS  = -g -O2 $(OPT_32BIT) -I. -Wall -Wno-pointer-sign -Wsign-conversion -Wsi
 LDFLAGS = $(OPT_32BIT)
 
 GFXBOOT_MAIN       ?= files/main.gs
+GFXBOOT_OPTS       ?= -O1
 
 GFXBOOT_LIB_SRC    = gfxboot.c gfxboot_main.c \
                      gfxboot_array.c gfxboot_canvas.c gfxboot_draw.c gfxboot_font.c gfxboot_hash.c gfxboot_context.c \
@@ -62,12 +63,10 @@ test-efi: grub-iso
 	vm --cdrom $(GRUB_ISO) $(VM) --serial --efi
 
 test-x11: gfxboot-x11 gfxboot-compile
-	./prepare_files $(GFXBOOT_MAIN) x11
-	./gfxboot-x11 x11
+	./run --gfx $(GFXBOOT_OPTS) $(GFXBOOT_MAIN)
 
 test-console: gfxboot-x11 gfxboot-compile
-	./prepare_files $(GFXBOOT_MAIN) x11
-	./gfxboot-x11 --no-x11 --file - x11
+	./run $(GFXBOOT_OPTS) $(GFXBOOT_MAIN)
 
 vocabulary.h: vocabulary.def types.def mk_vocabulary
 	./mk_vocabulary vocabulary.def types.def $@

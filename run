@@ -1,10 +1,47 @@
 #! /usr/bin/bash
 
+# compile and run gfxboot code
+#
+# either as console app or with x11 ui (using --gfx option)
+#
+
+opt_remove_dst=
+opt_gfx=0
+opt_run=1
+opt_compile_opts=
+
+while true ; do
+  case $1 in
+    --gfx) opt_gfx=1 ; shift ; continue ;;
+    --no-run) opt_run=0 ; shift ; continue ;;
+    --save-temp) opt_remove_dst=0 ; shift ; continue ;;
+    -*) opt_compile_opts="$opt_compile_opts $1" ; shift ; continue ;;
+  esac
+
+  break
+done
+
 src=$1
-shift
+dst=$2
+
+src_dir=
+src_file=
+
+if [ -f "$src" ] ; then
+  src_dir=$(dirname "$src")
+  src_file=$(basename "$src")
+fi
+
+if [ -d "$src" ] ; then
+  src_dir="$src"
+  src_file=main.gs
+fi
+
+src="$src_dir/$src_file"
 
 if [ ! -f "$src" ] ; then
-  echo "usage run SOURCE_FILE [COMPILE_OPTIONS]"
+  echo "no source file"
+  echo "usage: run [COMPILE_OPTIONS] SRC_FILE|SRC_DIR [DST_DIR]"
   exit 1
 fi
 
@@ -13,14 +50,43 @@ if [ ! -x gfxboot-compile -o ! -x gfxboot-x11 ] ; then
   exit 1
 fi
 
-dir=$(mktemp -d -p . -t "gfxboot-tmp.XXXXXX")
+if [ -z "$dst" ] ; then
+  [ -z "$opt_remove_dst" ] && opt_remove_dst=1
+  dst=$(mktemp -d -p . -t "gfxboot-tmp.XXXXXX")
+  if [ ! -d "$dst" ] ; then
+    echo "mktemp failed"
+    exit 1
+  fi
+else
+  opt_remove_dst=0
+fi
 
-if [ ! -d "$dir" ] ; then
-  echo "mktemp failed"
+echo "target dir: $dst"
+
+if [ ! -d "$dst" ] ; then
+  echo "target not a directory"
+  echo "usage: run [COMPILE_OPTIONS] SRC_FILE|SRC_DIR [DST_DIR]"
   exit 1
 fi
 
-./gfxboot-compile $* -o "$dir/main.gc" "$src" && \
-./gfxboot-x11 --no-x11 --run "$dir" --file -
+cp "$src" "$dst/main.gs"
 
-rm -rf "$dir"
+extra_files=$(sed -E '/## (files|include) /!d ; s/## (files|include) //' "$dst/main.gs")
+
+for i in $extra_files ; do x="$x $src_dir/$i" ; done
+for i in $x ; do cp "$i" "$dst" ; done
+
+echo "gfxboot opts:" $opt_compile_opts
+./gfxboot-compile $opt_compile_opts -o "$dst/main.gc" -l "$dst/main.log" -L "$dst" "$dst/main.gs"
+
+if [ "$opt_run" = 1 ] ; then
+  if [ "$opt_gfx" = 1 ] ; then
+    ./gfxboot-x11 "$dst"
+  else
+    ./gfxboot-x11 --no-x11 --run "$dst" --file -
+  fi
+fi
+
+if [ "$opt_remove_dst" = 1 ] ; then
+  rm -rf "$dst"
+fi

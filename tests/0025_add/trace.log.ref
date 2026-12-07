@@ -457,7 +457,7 @@ GC: --#241.1.3.array
   [1] #233.1.1.num.bool <0 (0x0)>
   [2] #230.1.1.num.bool <1 (0x1)>
   [3] #226.1.1.num.int <3000 (0xbb8)>
-IP: #255:0x0, type 3, 1 (0x1)
+IP: #255:0x0[#221:0x76], type 3, 1 (0x1)
 == backtrace ==
   [0] #256.1.1.ctx.forall <code #255.1.1.mem.code.ro, ip 0x0 (0x0), index 2, iterate #241.1.2.array>
   [1] #223.1.1.ctx.func <code #221.1.9.mem.ro, ip 0x7e (0x77), dict #8.1.2.hash>
@@ -467,7 +467,7 @@ IP: #255:0x0, type 3, 1 (0x1)
   [2] #233.1.1.num.bool <0 (0x0)>
   [3] #230.1.1.num.bool <1 (0x1)>
   [4] #226.1.1.num.int <3000 (0xbb8)>
-IP: #255:0x0, type 3, 1 (0x1)
+IP: #255:0x0[#221:0x76], type 3, 1 (0x1)
 GC: ++#236.1.1.num.int
 == backtrace ==
   [0] #256.1.1.ctx.forall <code #255.1.1.mem.code.ro, ip 0x0 (0x0), index 3, iterate #241.1.2.array>
@@ -479,7 +479,7 @@ GC: ++#236.1.1.num.int
   [3] #233.1.1.num.bool <0 (0x0)>
   [4] #230.1.1.num.bool <1 (0x1)>
   [5] #226.1.1.num.int <3000 (0xbb8)>
-IP: #255:0x0, type 3, 1 (0x1)
+IP: #255:0x0[#221:0x76], type 3, 1 (0x1)
 GC: ++#238.1.1.num.int
 == backtrace ==
   [0] #256.1.1.ctx.forall <code #255.1.1.mem.code.ro, ip 0x0 (0x0), index 4, iterate #241.1.2.array>
@@ -492,7 +492,7 @@ GC: ++#238.1.1.num.int
   [4] #233.1.1.num.bool <0 (0x0)>
   [5] #230.1.1.num.bool <1 (0x1)>
   [6] #226.1.1.num.int <3000 (0xbb8)>
-IP: #255:0x0, type 3, 1 (0x1)
+IP: #255:0x0[#221:0x76], type 3, 1 (0x1)
 GC: ++#239.1.1.num.int
 == backtrace ==
   [0] #256.1.1.ctx.forall <code #255.1.1.mem.code.ro, ip 0x0 (0x0), index 5, iterate #241.1.2.array>
@@ -506,7 +506,7 @@ GC: ++#239.1.1.num.int
   [5] #233.1.1.num.bool <0 (0x0)>
   [6] #230.1.1.num.bool <1 (0x1)>
   [7] #226.1.1.num.int <3000 (0xbb8)>
-IP: #255:0x0, type 3, 1 (0x1)
+IP: #255:0x0[#221:0x76], type 3, 1 (0x1)
 GC: ++#223.1.1.ctx.func
 GC: --#256.1.1.ctx.forall
 GC: --#223.1.2.ctx.func
@@ -574,7 +574,7 @@ GC: --#254.1.3.hash
   [7] #233.1.1.num.bool <0 (0x0)>
   [8] #230.1.1.num.bool <1 (0x1)>
   [9] #226.1.1.num.int <3000 (0xbb8)>
-IP: #257:0x0, type 3, 1 (0x1)
+IP: #257:0x0[#221:0x85], type 3, 1 (0x1)
 GC: ++#251.1.1.mem.str.ro
 GC: ++#252.1.1.num.int
 == backtrace ==
@@ -593,7 +593,7 @@ GC: ++#252.1.1.num.int
   [9] #233.1.1.num.bool <0 (0x0)>
   [10] #230.1.1.num.bool <1 (0x1)>
   [11] #226.1.1.num.int <3000 (0xbb8)>
-IP: #257:0x0, type 3, 1 (0x1)
+IP: #257:0x0[#221:0x85], type 3, 1 (0x1)
 GC: ++#249.1.1.mem.str.ro
 GC: ++#250.1.1.num.int
 == backtrace ==
@@ -614,7 +614,7 @@ GC: ++#250.1.1.num.int
   [11] #233.1.1.num.bool <0 (0x0)>
   [12] #230.1.1.num.bool <1 (0x1)>
   [13] #226.1.1.num.int <3000 (0xbb8)>
-IP: #257:0x0, type 3, 1 (0x1)
+IP: #257:0x0[#221:0x85], type 3, 1 (0x1)
 GC: ++#246.1.1.mem.str.ro
 GC: ++#247.1.1.num.int
 == backtrace ==
@@ -637,7 +637,7 @@ GC: ++#247.1.1.num.int
   [13] #233.1.1.num.bool <0 (0x0)>
   [14] #230.1.1.num.bool <1 (0x1)>
   [15] #226.1.1.num.int <3000 (0xbb8)>
-IP: #257:0x0, type 3, 1 (0x1)
+IP: #257:0x0[#221:0x85], type 3, 1 (0x1)
 GC: ++#245.1.1.mem.str.ro
 == backtrace ==
   [0] #224.2.1.ctx.forall <code #257.1.1.mem.code.ro, ip 0x0 (0x0), index 5, iterate #254.1.2.hash>
@@ -661,7 +661,7 @@ GC: ++#245.1.1.mem.str.ro
   [15] #233.1.1.num.bool <0 (0x0)>
   [16] #230.1.1.num.bool <1 (0x1)>
   [17] #226.1.1.num.int <3000 (0xbb8)>
-IP: #257:0x0, type 3, 1 (0x1)
+IP: #257:0x0[#221:0x85], type 3, 1 (0x1)
 GC: ++#223.1.1.ctx.func
 GC: --#224.2.1.ctx.forall
 GC: --#223.1.2.ctx.func

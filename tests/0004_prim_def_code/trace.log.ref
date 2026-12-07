@@ -30,13 +30,13 @@ GC: ++#225.1.1.mem.code.ro
   [0] #226.1.1.ctx.func <code #225.1.2.mem.code.ro, ip 0x0 (0x0)>
   [1] #223.1.1.ctx.func <code #221.1.3.mem.ro, ip 0x18 (0x14), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
-IP: #225:0x0, type 1, 100 (0x64)
+IP: #225:0x0[#221:0xd], type 1, 100 (0x64)
 == backtrace ==
   [0] #226.1.1.ctx.func <code #225.1.2.mem.code.ro, ip 0x2 (0x0)>
   [1] #223.1.1.ctx.func <code #221.1.3.mem.ro, ip 0x18 (0x14), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
   [0] #227.1.1.num.int <100 (0x64)>
-IP: #225:0x2, type 3, 1 (0x1)
+IP: #225:0x2[#221:0xf], type 3, 1 (0x1)
 GC: ++#223.1.1.ctx.func
 GC: --#226.1.1.ctx.func
 GC: --#223.1.2.ctx.func

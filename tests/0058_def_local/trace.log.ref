@@ -62,14 +62,14 @@ GC: ++#229.1.1.mem.code.ro
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x0 (0x0)>
   [1] #223.1.1.ctx.func <code #221.1.4.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
-IP: #229:0x0, type 8, 1[5]
+IP: #229:0x0[#221:0x27], type 8, 1[5]
 GC: ++#227.1.1.num.int
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x6 (0x0)>
   [1] #223.1.1.ctx.func <code #221.1.4.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
   [0] #227.1.2.num.int <99 (0x63)>
-IP: #229:0x6, type 9, 7[5]
+IP: #229:0x6[#221:0x2d], type 9, 7[5]
 GC: ++#221.1.4.mem.ro
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0xc (0x6)>
@@ -77,7 +77,7 @@ GC: ++#221.1.4.mem.ro
 == stack (#222.1.1.array) ==
   [0] #231.1.1.mem.ref.ro <#221.1.5.mem.ro, ofs 0x2e, size 5, "foo_1">
   [1] #227.1.2.num.int <99 (0x63)>
-IP: #229:0xc, type 1, 11 (0xb)
+IP: #229:0xc[#221:0x33], type 1, 11 (0xb)
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0xe (0xc)>
   [1] #223.1.1.ctx.func <code #221.1.5.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
@@ -85,7 +85,7 @@ IP: #229:0xc, type 1, 11 (0xb)
   [0] #232.1.1.num.int <11 (0xb)>
   [1] #231.1.1.mem.ref.ro <#221.1.5.mem.ro, ofs 0x2e, size 5, "foo_1">
   [2] #227.1.2.num.int <99 (0x63)>
-IP: #229:0xe, type 8, 15[3]
+IP: #229:0xe[#221:0x35], type 8, 15[3]
 GC: ++#231.1.1.mem.ref.ro
 GC: ++#232.1.1.num.int
 GC: --#226.1.1.mem.ref.ro
@@ -98,7 +98,7 @@ GC: --#231.1.2.mem.ref.ro
   [1] #223.1.1.ctx.func <code #221.1.4.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
   [0] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x12, type 9, 19[5]
+IP: #229:0x12[#221:0x39], type 9, 19[5]
 GC: ++#221.1.4.mem.ro
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x18 (0x12)>
@@ -106,7 +106,7 @@ GC: ++#221.1.4.mem.ro
 == stack (#222.1.1.array) ==
   [0] #233.1.1.mem.ref.ro <#221.1.5.mem.ro, ofs 0x3a, size 5, "foo_2">
   [1] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x18, type 1, 22 (0x16)
+IP: #229:0x18[#221:0x3f], type 1, 22 (0x16)
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x1a (0x18)>
   [1] #223.1.1.ctx.func <code #221.1.5.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
@@ -114,7 +114,7 @@ IP: #229:0x18, type 1, 22 (0x16)
   [0] #234.1.1.num.int <22 (0x16)>
   [1] #233.1.1.mem.ref.ro <#221.1.5.mem.ro, ofs 0x3a, size 5, "foo_2">
   [2] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x1a, type 8, 27[3]
+IP: #229:0x1a[#221:0x41], type 8, 27[3]
 GC: ++#233.1.1.mem.ref.ro
 GC: ++#234.1.1.num.int
 GC: --#234.1.2.num.int
@@ -124,7 +124,7 @@ GC: --#233.1.2.mem.ref.ro
   [1] #223.1.1.ctx.func <code #221.1.5.mem.ro, ip 0x5a (0x56), dict #8.1.2.hash>
 == stack (#222.1.1.array) ==
   [0] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x1e, type 8, 31[5]
+IP: #229:0x1e[#221:0x45], type 8, 31[5]
 GC: ++#232.1.1.num.int
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x24 (0x1e), dict #235.1.1.hash>
@@ -132,7 +132,7 @@ GC: ++#232.1.1.num.int
 == stack (#222.1.1.array) ==
   [0] #232.1.2.num.int <11 (0xb)>
   [1] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x24, type 8, 37[5]
+IP: #229:0x24[#221:0x4b], type 8, 37[5]
 GC: ++#234.1.1.num.int
 == backtrace ==
   [0] #230.1.1.ctx.func <code #229.1.2.mem.code.ro, ip 0x2a (0x24), dict #235.1.1.hash>
@@ -141,7 +141,7 @@ GC: ++#234.1.1.num.int
   [0] #234.1.2.num.int <22 (0x16)>
   [1] #232.1.2.num.int <11 (0xb)>
   [2] #227.1.1.num.int <99 (0x63)>
-IP: #229:0x2a, type 3, 1 (0x1)
+IP: #229:0x2a[#221:0x51], type 3, 1 (0x1)
 GC: ++#223.1.1.ctx.func
 GC: --#230.1.1.ctx.func
 GC: --#223.1.2.ctx.func

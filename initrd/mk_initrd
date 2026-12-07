@@ -1,0 +1,21 @@
+#! /usr/bin/bash
+
+dst=$(mktemp -d -p . -t "initrd-tmp.XXXXXX")
+
+if [ ! -d "$dst" ] ; then
+  echo "mktemp failed"
+  exit 1
+fi
+
+libs=$(ldd init | perl -ne 'print "$1\n" if m{(/\S+)}')
+dirs=$(dirname $libs)
+
+for i in $dirs ; do mkdir -p "$dst/$i" ; done
+
+cp --parents init $libs "$dst"
+
+tree $dst
+
+( cd "$dst" ; find . | cpio -o -H newc -R 0:0 | xz --check=crc32 ) > initrd
+
+rm -rf "$dst"

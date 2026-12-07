@@ -14,5 +14,5 @@ grub_module_efi=$grub_dir/build-efi/grub-core/$grub_module.mod
 
 grub_iso_src=files/cd
 grub_iso_dir=$PWD/grub
-grub_iso=$PWD/grub.iso
+grub_iso=grub.iso
 

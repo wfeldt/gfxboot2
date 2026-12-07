@@ -8,6 +8,8 @@
 
 rm -rf $grub_iso_dir
 cp -a $grub_iso_src $grub_iso_dir
+cp /boot/vmlinuz $grub_iso_dir/boot/x86_64/loader/linux
+cp initrd/initrd $grub_iso_dir/boot/x86_64/loader/initrd
 
 mkdir -p $grub_iso_dir/EFI/BOOT
 
@@ -54,7 +56,6 @@ echo re-building $grub_iso
 cp $grub_dir/build/cd.img $test_grub_dir
 
 cp files/grub.cfg $test_grub_dir
-perl -pi -e 's/(linux|initrd)efi/$1/' $test_grub_dir/grub.cfg
 
 (
   efimods=$(echo $efimods)
@@ -69,9 +70,12 @@ mcopy -i $grub_iso_dir/boot/x86_64/efi files/grub.cfg ::/EFI/BOOT
 
 mkdir -p tmp
 rm -f tmp/*
+echo ./run --no-run ${GFXBOOT_OPTS:--O1} ${GFXBOOT_MAIN:-files/main.gs} tmp
 ./run --no-run ${GFXBOOT_OPTS:--O1} ${GFXBOOT_MAIN:-files/main.gs} tmp
+
+[ $? = 0 ] || exit 1
 
 cp -r tmp/* $test_grub_dir
 
-mksusecd --nano --no-hybrid --no-digest --grub2 -c $grub_iso $grub_iso_dir
+mkmedia --nano --no-hybrid --no-digest --grub2 -c $grub_iso $grub_iso_dir
 

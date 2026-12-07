@@ -92,7 +92,10 @@ $(GRUB_MODULE_BIOS): $(GRUB_FILES)
 $(GRUB_MODULE_EFI): $(GRUB_FILES)
 	./grub_build --efi
 
-$(GRUB_ISO): $(GRUB_MODULE_BIOS) $(GRUB_MODULE_EFI)
+initrd/initrd:
+	@make -C initrd
+
+$(GRUB_ISO): $(GRUB_MODULE_BIOS) $(GRUB_MODULE_EFI) $(GFXBOOT_LIB_OBJ) gfxboot-compile initrd/initrd
 	./mk_grub_test
 
 tests: gfxboot-x11 gfxboot-compile
@@ -109,6 +112,7 @@ archive: changelog
 	xz -f package/$(PREFIX).tar
 
 clean:
+	@make -C initrd clean
 	rm -f changelog VERSION vocabulary.h
 	rm -f $(GRUB_ISO) screenlog.0 *~ *.o gfxboot-{x11,font,compile} sample *.log files/*~ *.gc doc/*~
 	rm -f tests/*~ tests/*/{*.log,*~,*.gc,gc.log.ref,opt*.log.ref}

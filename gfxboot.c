@@ -226,7 +226,7 @@ int gfx_decode_instr(decoded_instr_t *instr)
   }
 
   if(gfxboot_data->vm.debug.trace.ip) {
-    gfxboot_log("IP: #%u:0x%x, type %d, ", OBJ_ID2IDX(instr->ctx->code_id), ip, instr->type);
+    gfxboot_log("IP: %s, type %d, ", gfx_debug_format_ip(instr->ctx->code_id, ip), instr->type);
     if(instr->arg2) {
       gfxboot_log("%d[%u]\n", (int) (instr->arg2 - data), (unsigned) instr->arg1);
     }

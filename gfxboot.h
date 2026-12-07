@@ -552,6 +552,7 @@ void gfx_program_debug(unsigned key);
 void gfx_program_debug_on_off(unsigned state, unsigned input);
 int gfx_program_process_key(unsigned key);
 char *gfx_debug_get_ip(void);
+char *gfx_debug_format_ip(obj_id_t code_id, unsigned ip);
 void gfx_debug_cmd(char *str);
 void gfx_debug_show_trace(void);
 void gfx_vm_status_dump(void);

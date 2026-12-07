@@ -49,12 +49,12 @@ static struct {
 
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+// Note: returns static buffer.
+//
 char *gfx_debug_get_ip()
 {
-  static char buf[128];
-  unsigned ip = 0, ref_ip = 0;
-  obj_id_t code_id = 0, ref_id = 0;
-  data_t *code_data = 0, *ref_data = 0;
+  unsigned ip = 0;
+  obj_id_t code_id = 0;
 
   context_t *code_ctx = gfx_obj_context_ptr(gfxboot_data->vm.program.context);
 
@@ -63,13 +63,27 @@ char *gfx_debug_get_ip()
     ip = gfxboot_data->vm.error.id ? code_ctx->current_ip : code_ctx->ip;
   }
 
+  return gfx_debug_format_ip(code_id, ip);
+}
+
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+// Note: returns static buffer.
+//
+char *gfx_debug_format_ip(obj_id_t code_id, unsigned ip)
+{
+  static char buf[128];
+  unsigned ref_ip = 0;
+  obj_id_t ref_id = 0;
+  data_t *code_data = 0, *ref_data = 0;
+
   code_data = gfx_obj_mem_ptr(code_id);
   if(code_data && code_data->ref_id) {
     ref_id = code_data->ref_id;
     ref_data = gfx_obj_mem_ptr(ref_id);
   }
 
-  if(ref_data && code_data->ptr >= ref_data->ptr) {
+  if(ref_data && code_data && code_data->ptr >= ref_data->ptr) {
     ref_ip = ip + code_data->ptr - ref_data->ptr;
   }
 

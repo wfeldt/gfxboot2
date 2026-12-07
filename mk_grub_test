@@ -8,6 +8,8 @@
 
 rm -rf $grub_iso_dir
 cp -a $grub_iso_src $grub_iso_dir
+mkdir -p $grub_iso_dir/boot/x86_64/loader
+mv $grub_iso_dir/boot/x86_64/boot_hybrid.img $grub_iso_dir/boot/x86_64/loader
 cp /boot/vmlinuz $grub_iso_dir/boot/x86_64/loader/linux
 cp initrd/initrd $grub_iso_dir/boot/x86_64/loader/initrd
 
@@ -77,5 +79,5 @@ echo ./run --no-run ${GFXBOOT_OPTS:--O1} ${GFXBOOT_MAIN:-files/main.gs} tmp
 
 cp -r tmp/* $test_grub_dir
 
-mkmedia --nano --no-hybrid --no-digest --grub2 -c $grub_iso $grub_iso_dir
+mkmedia --nano --no-digest -c $grub_iso $grub_iso_dir
 

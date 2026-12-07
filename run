@@ -8,11 +8,15 @@
 opt_remove_dst=
 opt_gfx=0
 opt_run=1
+opt_log=0
+opt_debug=0
 opt_compile_opts=
 
 while true ; do
   case $1 in
     --gfx) opt_gfx=1 ; shift ; continue ;;
+    --log) opt_log=1 ; shift ; continue ;;
+    --debug) opt_debug=1 opt_log=1 ; shift ; continue ;;
     --no-run) opt_run=0 ; shift ; continue ;;
     --save-temp) opt_remove_dst=0 ; shift ; continue ;;
     -*) opt_compile_opts="$opt_compile_opts $1" ; shift ; continue ;;
@@ -76,8 +80,19 @@ extra_files=$(sed -E '/## (files|include) /!d ; s/## (files|include) //' "$dst/m
 for i in $extra_files ; do x="$x $src_dir/$i" ; done
 for i in $x ; do cp "$i" "$dst" ; done
 
+source_files="$dst/main.gs"
+
+if [ "$opt_debug" = 1 ] ; then
+  echo '"log stack context ip" debugcmd' > "$dst/debug_header.gs"
+  source_files="$dst/debug_header.gs $source_files"
+fi
+
 echo "gfxboot opts:" $opt_compile_opts
-./gfxboot-compile $opt_compile_opts -o "$dst/main.gc" -l "$dst/main.log" -L "$dst" "$dst/main.gs"
+./gfxboot-compile $opt_compile_opts -o "$dst/main.gc" -l "$dst/main.log" -L "$dst" $source_files
+
+if [ "$opt_log" = 1 ] ; then
+  cat "$dst/main.log"
+fi
 
 if [ "$opt_run" = 1 ] ; then
   if [ "$opt_gfx" = 1 ] ; then

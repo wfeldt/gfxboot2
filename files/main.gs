@@ -1,5 +1,5 @@
 ## include system.gs
-## files dejavu-sans-24.fnt katze_*.jpg katze_*.png sample_2.png
+## files dejavu-sans-24.fnt katze_*.png sample_2.png
 
 
 /System (
@@ -42,7 +42,7 @@
 /title "ABC 12345ijklmn xyz # * % & § öäüß €" def
 
 /katze [ getcanvas dim pop ] "katze_%04u.png" format readfile
- dup nil eq { console-font setfont 0 20 setpos 0xff0000 setcolor "Error: no backgound image" show return } if
+ dup nil eq { console-font setfont 0 20 setpos 0xff0000 setcolor [ getcanvas dim ] "gfxboot error: no %ux%u background image" format show return } if
 unpackimage def
 
 0 0 setpos

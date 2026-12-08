@@ -4234,7 +4234,7 @@ void gfx_prim_getconsole()
 //
 // example:
 //
-// # change debug console backgound color to transparent light blue
+// # change debug console background color to transparent light blue
 //
 // getcanvas getconsole setcanvas 0x40405070 setbgcolor setcanvas
 //

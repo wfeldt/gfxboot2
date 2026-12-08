@@ -8,9 +8,9 @@ if [ ! -d "$dst" ] ; then
 fi
 
 libs=$(ldd init | perl -ne 'print "$1\n" if m{(/\S+)}')
-dirs=$(dirname $libs)
+dirs=$(dirname $libs | sort -u)
 
-for i in $dirs ; do mkdir -p "$dst/$i" ; done
+for i in proc $dirs ; do mkdir -p "$dst/$i" ; done
 
 cp --parents init $libs "$dst"
 

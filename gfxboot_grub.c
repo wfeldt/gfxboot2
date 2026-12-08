@@ -18,7 +18,7 @@
 
 GRUB_MOD_LICENSE ("GPLv3+");
 
-#define GFX_MEMORY_IN_MIB	16
+#define GFX_MEMORY_IN_MIB	64
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 gfxboot_data_t *gfxboot_data;
